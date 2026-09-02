@@ -10,6 +10,17 @@ export type WritingItem = {
 
 export const writing: WritingItem[] = [
   {
+    slug: "build-portfolio-easily",
+    title: "How to build a portfolio website easily",
+    excerpt:
+      "A beginner-friendly guide to organizing your career details, choosing a build approach, and deploying a Next.js portfolio for free on Vercel.",
+    category: "Engineering",
+    status: "Published",
+    date: "Sep 3, 2026",
+    readTime: "7 min",
+  },
+
+  {
     slug: "deployment-is-part-of-engineering",
     title: "Why I stopped treating deployment as the final step",
     excerpt:
