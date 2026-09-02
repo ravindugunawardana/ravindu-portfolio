@@ -1,8 +1,13 @@
 import Link from "next/link"
+import Navbar from "@/components/navigation/Navbar"
+import Footer from "@/components/navigation/Footer"
 import { caseStudies } from "@/data/case-studies"
 
 export default function CaseStudiesPage() {
   return (
+    <>
+    <Navbar />
+
     <main className="min-h-screen">
       <section className="mx-auto max-w-6xl px-6 py-24">
         {/* Header */}
@@ -78,5 +83,8 @@ export default function CaseStudiesPage() {
         </div>
       </section>
     </main>
+
+    <Footer />
+    </>
   )
 }
