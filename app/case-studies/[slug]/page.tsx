@@ -4,7 +4,8 @@ import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/navigation/Footer";
 import CaseStudyHeader from "@/components/case-studies/CaseStudyHeader";
 import CaseStudyContent from "@/components/case-studies/CaseStudyContent";
-import { projects } from "@/data/projects";
+
+import { caseStudies } from "@/data/case-studies";
 
 type Props = {
   params: Promise<{
@@ -13,11 +14,9 @@ type Props = {
 };
 
 export function generateStaticParams() {
-  return projects
-    .filter((project) => project.caseStudy)
-    .map((project) => ({
-      slug: project.slug,
-    }));
+  return caseStudies.map((caseStudy) => ({
+    slug: caseStudy.slug,
+  }));
 }
 
 export default async function CaseStudyPage({
@@ -25,11 +24,11 @@ export default async function CaseStudyPage({
 }: Props) {
   const { slug } = await params;
 
-  const project = projects.find(
+  const caseStudy = caseStudies.find(
     (item) => item.slug === slug
   );
 
-  if (!project?.caseStudy) {
+  if (!caseStudy) {
     notFound();
   }
 
@@ -38,9 +37,9 @@ export default async function CaseStudyPage({
       <Navbar />
 
       <main>
-        <CaseStudyHeader project={project} />
+        <CaseStudyHeader caseStudy={caseStudy} />
 
-        <CaseStudyContent project={project} />
+        <CaseStudyContent caseStudy={caseStudy} />
       </main>
 
       <Footer />
